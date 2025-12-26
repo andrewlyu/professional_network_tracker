@@ -1,0 +1,386 @@
+openapi: 3.0.3
+info:
+  title: Follow-Up Reminders API
+  description: API for managing follow-up reminders for professional contacts
+  version: 1.0.0
+
+servers:
+  - url: /api/v1
+    description: API v1
+
+tags:
+  - name: reminders
+    description: Reminder CRUD operations
+  - name: notifications
+    description: Notification status (read-only)
+
+paths:
+  /reminders:
+    get:
+      tags: [reminders]
+      summary: List reminders
+      description: Get all reminders for the authenticated user, optionally filtered by status
+      operationId: listReminders
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, completed, deleted]
+          description: Filter by status (default: pending)
+        - name: includeOverdue
+          in: query
+          schema:
+            type: boolean
+            default: true
+          description: Include overdue reminders in results
+      responses:
+        '200':
+          description: List of reminders
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Reminder'
+                  meta:
+                    type: object
+                    properties:
+                      total:
+                        type: integer
+                      overdueCount:
+                        type: integer
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+    post:
+      tags: [reminders]
+      summary: Create reminder
+      description: Create a new follow-up reminder for a contact
+      operationId: createReminder
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateReminderInput'
+      responses:
+        '201':
+          description: Reminder created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reminder'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: Contact not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /reminders/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+
+    get:
+      tags: [reminders]
+      summary: Get reminder
+      description: Get a single reminder by ID
+      operationId: getReminder
+      responses:
+        '200':
+          description: Reminder details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reminder'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    patch:
+      tags: [reminders]
+      summary: Update reminder
+      description: Update reminder date, note, or status
+      operationId: updateReminder
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateReminderInput'
+      responses:
+        '200':
+          description: Reminder updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reminder'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    delete:
+      tags: [reminders]
+      summary: Delete reminder
+      description: Soft-delete a reminder (sets status to deleted)
+      operationId: deleteReminder
+      responses:
+        '204':
+          description: Reminder deleted
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /reminders/{id}/complete:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+
+    post:
+      tags: [reminders]
+      summary: Mark reminder complete
+      description: Mark a reminder as completed
+      operationId: completeReminder
+      responses:
+        '200':
+          description: Reminder marked complete
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reminder'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Reminder already completed or deleted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /reminders/export:
+    get:
+      tags: [reminders]
+      summary: Export reminders
+      description: Export all user's reminders as JSON (for data ownership compliance)
+      operationId: exportReminders
+      responses:
+        '200':
+          description: All reminders exported
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  exportedAt:
+                    type: string
+                    format: date-time
+                  reminders:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Reminder'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /reminders/{id}/notifications:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+
+    get:
+      tags: [notifications]
+      summary: Get notification status
+      description: Get notification delivery status for a reminder
+      operationId: getReminderNotifications
+      responses:
+        '200':
+          description: Notification status
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Notification'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+components:
+  schemas:
+    Reminder:
+      type: object
+      required: [id, userId, dueAt, status, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        userId:
+          type: string
+          format: uuid
+        contactId:
+          type: string
+          format: uuid
+          nullable: true
+        contact:
+          $ref: '#/components/schemas/ContactSummary'
+        dueAt:
+          type: string
+          format: date-time
+          description: Due date in ISO 8601 format (UTC)
+        note:
+          type: string
+          maxLength: 500
+          nullable: true
+        status:
+          type: string
+          enum: [pending, completed, deleted]
+        isOverdue:
+          type: boolean
+          description: Computed field - true if status=pending and dueAt < now
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        completedAt:
+          type: string
+          format: date-time
+          nullable: true
+
+    ContactSummary:
+      type: object
+      description: Minimal contact info for display (null if contact deleted)
+      nullable: true
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        email:
+          type: string
+          nullable: true
+
+    CreateReminderInput:
+      type: object
+      required: [contactId]
+      properties:
+        contactId:
+          type: string
+          format: uuid
+        dueAt:
+          type: string
+          format: date-time
+          description: Optional - defaults to 3 days from now
+        note:
+          type: string
+          maxLength: 500
+
+    UpdateReminderInput:
+      type: object
+      properties:
+        dueAt:
+          type: string
+          format: date-time
+        note:
+          type: string
+          maxLength: 500
+
+    Notification:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        reminderId:
+          type: string
+          format: uuid
+        channel:
+          type: string
+          enum: [email]
+        status:
+          type: string
+          enum: [pending, sent, failed]
+        attempts:
+          type: integer
+          minimum: 0
+          maximum: 3
+        sentAt:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+
+    Error:
+      type: object
+      required: [error, message]
+      properties:
+        error:
+          type: string
+          description: Error code
+        message:
+          type: string
+          description: Human-readable error message
+        details:
+          type: object
+          description: Additional error context
+
+  responses:
+    BadRequest:
+      description: Invalid request body or parameters
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Unauthorized:
+      description: Missing or invalid authentication
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: session
+
+security:
+  - cookieAuth: []
