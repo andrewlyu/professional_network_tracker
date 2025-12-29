@@ -25,14 +25,14 @@
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create backend project structure with directories: src/models, src/services, src/api, src/jobs, src/lib in backend/
-- [ ] T002 Initialize backend TypeScript project with Express, Prisma, Nodemailer, node-cron dependencies in backend/package.json
-- [ ] T003 [P] Create frontend project structure with Vite + React + TypeScript in frontend/
-- [ ] T004 [P] Configure ESLint and Prettier for backend in backend/.eslintrc.js and backend/.prettierrc
-- [ ] T005 [P] Configure ESLint and Prettier for frontend in frontend/.eslintrc.js and frontend/.prettierrc
-- [ ] T006 Configure Vitest for backend testing in backend/vitest.config.ts
-- [ ] T007 [P] Configure Vitest for frontend testing in frontend/vitest.config.ts
-- [ ] T008 Create environment configuration with .env.example files in backend/ and frontend/
+- [x] T001 Create backend project structure with directories: src/models, src/services, src/api, src/jobs, src/lib in backend/
+- [x] T002 Initialize backend TypeScript project with Express, Prisma, Nodemailer, node-cron dependencies in backend/package.json
+- [x] T003 [P] Create frontend project structure with Vite + React + TypeScript in frontend/
+- [x] T004 [P] Configure ESLint and Prettier for backend in backend/.eslintrc.js and backend/.prettierrc
+- [x] T005 [P] Configure ESLint and Prettier for frontend in frontend/.eslintrc.js and frontend/.prettierrc
+- [x] T006 Configure Vitest for backend testing in backend/vitest.config.ts
+- [x] T007 [P] Configure Vitest for frontend testing in frontend/vitest.config.ts
+- [x] T008 Create environment configuration with .env.example files in backend/ and frontend/
 
 ---
 
@@ -44,21 +44,21 @@
 
 ### Tests for Foundational Phase
 
-- [ ] T009 [P] Unit test for Prisma schema validation in backend/tests/unit/models/schema.test.ts
-- [ ] T010 [P] Unit test for date utility functions (UTC conversion, timezone handling) in backend/tests/unit/lib/date.test.ts
-- [ ] T011 [P] Contract test for auth middleware in backend/tests/contract/middleware/auth.test.ts
+- [x] T009 [P] Unit test for Prisma schema validation in backend/tests/unit/models/schema.test.ts
+- [x] T010 [P] Unit test for date utility functions (UTC conversion, timezone handling) in backend/tests/unit/lib/date.test.ts
+- [x] T011 [P] Contract test for auth middleware in backend/tests/contract/middleware/auth.test.ts
 
 ### Implementation for Foundational Phase
 
-- [ ] T012 Create Prisma schema with User, Reminder, Notification models in backend/prisma/schema.prisma
-- [ ] T013 Run initial Prisma migration to create database in backend/prisma/migrations/
-- [ ] T014 [P] Implement date utility functions (addDays, toUTC, fromUTC) in backend/src/lib/date.ts
-- [ ] T015 [P] Implement email client wrapper with Nodemailer in backend/src/lib/email.ts
-- [ ] T016 Implement authentication middleware (JWT cookie validation) in backend/src/api/middleware/auth.ts
-- [ ] T017 Setup Express app with JSON parsing, CORS, error handling in backend/src/api/app.ts
-- [ ] T018 [P] Configure API router with /api/v1 prefix in backend/src/api/routes/index.ts
-- [ ] T019 [P] Create API client service for frontend in frontend/src/services/api.ts
-- [ ] T020 [P] Create shared types for Reminder, Notification in frontend/src/types/index.ts
+- [x] T012 Create Prisma schema with User, Reminder, Notification models in backend/prisma/schema.prisma
+- [x] T013 Run initial Prisma migration to create database in backend/prisma/migrations/
+- [x] T014 [P] Implement date utility functions (addDays, toUTC, fromUTC) in backend/src/lib/date.ts
+- [x] T015 [P] Implement email client wrapper with Nodemailer in backend/src/lib/email.ts
+- [x] T016 Implement authentication middleware (JWT cookie validation) in backend/src/api/middleware/auth.ts
+- [x] T017 Setup Express app with JSON parsing, CORS, error handling in backend/src/api/app.ts
+- [x] T018 [P] Configure API router with /api/v1 prefix in backend/src/api/routes/index.ts
+- [x] T019 [P] Create API client service for frontend in frontend/src/services/api.ts
+- [x] T020 [P] Create shared types for Reminder, Notification in frontend/src/types/index.ts
 
 **Checkpoint**: Foundation ready - user story implementation can now begin
 
@@ -74,23 +74,23 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T021 [P] [US1] Contract test for POST /reminders endpoint in backend/tests/contract/api/reminders.create.test.ts
-- [ ] T022 [P] [US1] Contract test for GET /reminders/:id endpoint in backend/tests/contract/api/reminders.get.test.ts
-- [ ] T023 [P] [US1] Unit test for ReminderService.create() in backend/tests/unit/services/reminder.create.test.ts
-- [ ] T024 [P] [US1] Unit test for reminder validation (future date, note length) in backend/tests/unit/services/reminder.validation.test.ts
-- [ ] T025 [P] [US1] Component test for CreateReminderForm in frontend/tests/unit/components/CreateReminderForm.test.tsx
+- [x] T021 [P] [US1] Contract test for POST /reminders endpoint in backend/tests/contract/api/reminders.create.test.ts
+- [x] T022 [P] [US1] Contract test for GET /reminders/:id endpoint in backend/tests/contract/api/reminders.get.test.ts
+- [x] T023 [P] [US1] Unit test for ReminderService.create() in backend/tests/unit/services/reminder.create.test.ts
+- [x] T024 [P] [US1] Unit test for reminder validation (future date, note length) in backend/tests/unit/services/reminder.validation.test.ts
+- [x] T025 [P] [US1] Component test for CreateReminderForm in frontend/tests/unit/components/CreateReminderForm.test.tsx
 
 ### Implementation for User Story 1
 
-- [ ] T026 [US1] Implement ReminderService.create() with validation in backend/src/services/reminder.ts
-- [ ] T027 [US1] Implement ReminderService.getById() in backend/src/services/reminder.ts
-- [ ] T028 [US1] Implement POST /reminders route handler in backend/src/api/routes/reminders.ts
-- [ ] T029 [US1] Implement GET /reminders/:id route handler in backend/src/api/routes/reminders.ts
-- [ ] T030 [US1] Add Zod validation schemas for CreateReminderInput in backend/src/api/validators/reminder.ts
-- [ ] T031 [P] [US1] Create CreateReminderForm component in frontend/src/components/CreateReminderForm.tsx
-- [ ] T032 [P] [US1] Create useCreateReminder hook with React Query mutation in frontend/src/hooks/useCreateReminder.ts
-- [ ] T033 [US1] Create CreateReminderPage that uses form and hook in frontend/src/pages/CreateReminderPage.tsx
-- [ ] T034 [US1] Add route for /reminders/new in frontend/src/App.tsx
+- [x] T026 [US1] Implement ReminderService.create() with validation in backend/src/services/reminder.ts
+- [x] T027 [US1] Implement ReminderService.getById() in backend/src/services/reminder.ts
+- [x] T028 [US1] Implement POST /reminders route handler in backend/src/api/routes/reminders.ts
+- [x] T029 [US1] Implement GET /reminders/:id route handler in backend/src/api/routes/reminders.ts
+- [x] T030 [US1] Add Zod validation schemas for CreateReminderInput in backend/src/api/validators/reminder.ts
+- [x] T031 [P] [US1] Create CreateReminderForm component in frontend/src/components/CreateReminderForm.tsx
+- [x] T032 [P] [US1] Create useCreateReminder hook with React Query mutation in frontend/src/hooks/useCreateReminder.ts
+- [x] T033 [US1] Create CreateReminderPage that uses form and hook in frontend/src/pages/CreateReminderPage.tsx
+- [x] T034 [US1] Add route for /reminders/new in frontend/src/App.tsx
 
 **Checkpoint**: User Story 1 complete - users can create reminders via web UI
 
@@ -106,20 +106,20 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T035 [P] [US2] Unit test for NotificationService.createForDueReminders() in backend/tests/unit/services/notification.create.test.ts
-- [ ] T036 [P] [US2] Unit test for NotificationService.sendPending() with retry logic in backend/tests/unit/services/notification.send.test.ts
-- [ ] T037 [P] [US2] Integration test for notification job (end-to-end email flow) in backend/tests/integration/jobs/notificationJob.test.ts
-- [ ] T038 [P] [US2] Contract test for GET /reminders/:id/notifications endpoint in backend/tests/contract/api/reminders.notifications.test.ts
+- [x] T035 [P] [US2] Unit test for NotificationService.createForDueReminders() in backend/tests/unit/services/notification.create.test.ts
+- [x] T036 [P] [US2] Unit test for NotificationService.sendPending() with retry logic in backend/tests/unit/services/notification.send.test.ts
+- [x] T037 [P] [US2] Integration test for notification job (end-to-end email flow) in backend/tests/integration/jobs/notificationJob.test.ts
+- [x] T038 [P] [US2] Contract test for GET /reminders/:id/notifications endpoint in backend/tests/contract/api/reminders.notifications.test.ts
 
 ### Implementation for User Story 2
 
-- [ ] T039 [US2] Implement NotificationService.createForDueReminders() in backend/src/services/notification.ts
-- [ ] T040 [US2] Implement NotificationService.sendPending() with retry logic in backend/src/services/notification.ts
-- [ ] T041 [US2] Implement notification job scheduler with node-cron in backend/src/jobs/notificationJob.ts
-- [ ] T042 [US2] Create email template for reminder notification in backend/src/lib/emailTemplates.ts
-- [ ] T043 [US2] Implement GET /reminders/:id/notifications route in backend/src/api/routes/reminders.ts
-- [ ] T044 [US2] Register notification job in app startup in backend/src/index.ts
-- [ ] T045 [P] [US2] Create NotificationStatus component to display delivery status in frontend/src/components/NotificationStatus.tsx
+- [x] T039 [US2] Implement NotificationService.createForDueReminders() in backend/src/services/notification.ts
+- [x] T040 [US2] Implement NotificationService.sendPending() with retry logic in backend/src/services/notification.ts
+- [x] T041 [US2] Implement notification job scheduler with node-cron in backend/src/jobs/notificationJob.ts
+- [x] T042 [US2] Create email template for reminder notification in backend/src/lib/emailTemplates.ts
+- [x] T043 [US2] Implement GET /reminders/:id/notifications route in backend/src/api/routes/reminders.ts
+- [x] T044 [US2] Register notification job in app startup in backend/src/index.ts
+- [x] T045 [P] [US2] Create NotificationStatus component to display delivery status in frontend/src/components/NotificationStatus.tsx
 
 **Checkpoint**: User Story 2 complete - users receive email notifications when reminders are due
 
@@ -135,41 +135,41 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T046 [P] [US3] Contract test for GET /reminders (list) endpoint in backend/tests/contract/api/reminders.list.test.ts
-- [ ] T047 [P] [US3] Contract test for PATCH /reminders/:id endpoint in backend/tests/contract/api/reminders.update.test.ts
-- [ ] T048 [P] [US3] Contract test for POST /reminders/:id/complete endpoint in backend/tests/contract/api/reminders.complete.test.ts
-- [ ] T049 [P] [US3] Contract test for DELETE /reminders/:id endpoint in backend/tests/contract/api/reminders.delete.test.ts
-- [ ] T050 [P] [US3] Contract test for GET /reminders/export endpoint in backend/tests/contract/api/reminders.export.test.ts
-- [ ] T051 [P] [US3] Unit test for ReminderService.list() with filtering in backend/tests/unit/services/reminder.list.test.ts
-- [ ] T052 [P] [US3] Unit test for ReminderService.update() in backend/tests/unit/services/reminder.update.test.ts
-- [ ] T053 [P] [US3] Unit test for ReminderService.complete() in backend/tests/unit/services/reminder.complete.test.ts
-- [ ] T054 [P] [US3] Unit test for ReminderService.delete() (soft delete) in backend/tests/unit/services/reminder.delete.test.ts
-- [ ] T055 [P] [US3] Component test for ReminderList in frontend/tests/unit/components/ReminderList.test.tsx
-- [ ] T056 [P] [US3] Component test for ReminderItem with actions in frontend/tests/unit/components/ReminderItem.test.tsx
+- [x] T046 [P] [US3] Contract test for GET /reminders (list) endpoint in backend/tests/contract/api/reminders.list.test.ts
+- [x] T047 [P] [US3] Contract test for PATCH /reminders/:id endpoint in backend/tests/contract/api/reminders.update.test.ts
+- [x] T048 [P] [US3] Contract test for POST /reminders/:id/complete endpoint in backend/tests/contract/api/reminders.complete.test.ts
+- [x] T049 [P] [US3] Contract test for DELETE /reminders/:id endpoint in backend/tests/contract/api/reminders.delete.test.ts
+- [x] T050 [P] [US3] Contract test for GET /reminders/export endpoint in backend/tests/contract/api/reminders.export.test.ts
+- [x] T051 [P] [US3] Unit test for ReminderService.list() with filtering in backend/tests/unit/services/reminder.list.test.ts
+- [x] T052 [P] [US3] Unit test for ReminderService.update() in backend/tests/unit/services/reminder.update.test.ts
+- [x] T053 [P] [US3] Unit test for ReminderService.complete() in backend/tests/unit/services/reminder.complete.test.ts
+- [x] T054 [P] [US3] Unit test for ReminderService.delete() (soft delete) in backend/tests/unit/services/reminder.delete.test.ts
+- [x] T055 [P] [US3] Component test for ReminderList in frontend/tests/unit/components/ReminderList.test.tsx
+- [x] T056 [P] [US3] Component test for ReminderItem with actions in frontend/tests/unit/components/ReminderItem.test.tsx
 
 ### Implementation for User Story 3
 
-- [ ] T057 [US3] Implement ReminderService.list() with status filter and sorting in backend/src/services/reminder.ts
-- [ ] T058 [US3] Implement ReminderService.update() in backend/src/services/reminder.ts
-- [ ] T059 [US3] Implement ReminderService.complete() in backend/src/services/reminder.ts
-- [ ] T060 [US3] Implement ReminderService.delete() (soft delete) in backend/src/services/reminder.ts
-- [ ] T061 [US3] Implement ReminderService.export() in backend/src/services/reminder.ts
-- [ ] T062 [US3] Implement GET /reminders route handler in backend/src/api/routes/reminders.ts
-- [ ] T063 [US3] Implement PATCH /reminders/:id route handler in backend/src/api/routes/reminders.ts
-- [ ] T064 [US3] Implement POST /reminders/:id/complete route handler in backend/src/api/routes/reminders.ts
-- [ ] T065 [US3] Implement DELETE /reminders/:id route handler in backend/src/api/routes/reminders.ts
-- [ ] T066 [US3] Implement GET /reminders/export route handler in backend/src/api/routes/reminders.ts
-- [ ] T067 [US3] Add Zod validation schemas for UpdateReminderInput in backend/src/api/validators/reminder.ts
-- [ ] T068 [P] [US3] Create ReminderList component in frontend/src/components/ReminderList.tsx
-- [ ] T069 [P] [US3] Create ReminderItem component with edit/complete/delete actions in frontend/src/components/ReminderItem.tsx
-- [ ] T070 [P] [US3] Create EditReminderModal component in frontend/src/components/EditReminderModal.tsx
-- [ ] T071 [P] [US3] Create useReminders hook for listing in frontend/src/hooks/useReminders.ts
-- [ ] T072 [P] [US3] Create useUpdateReminder hook in frontend/src/hooks/useUpdateReminder.ts
-- [ ] T073 [P] [US3] Create useCompleteReminder hook in frontend/src/hooks/useCompleteReminder.ts
-- [ ] T074 [P] [US3] Create useDeleteReminder hook in frontend/src/hooks/useDeleteReminder.ts
-- [ ] T075 [US3] Create RemindersPage with list and filters in frontend/src/pages/RemindersPage.tsx
-- [ ] T076 [US3] Add route for /reminders in frontend/src/App.tsx
-- [ ] T077 [US3] Style overdue reminders with visual distinction in frontend/src/components/ReminderItem.tsx
+- [x] T057 [US3] Implement ReminderService.list() with status filter and sorting in backend/src/services/reminder.ts
+- [x] T058 [US3] Implement ReminderService.update() in backend/src/services/reminder.ts
+- [x] T059 [US3] Implement ReminderService.complete() in backend/src/services/reminder.ts
+- [x] T060 [US3] Implement ReminderService.delete() (soft delete) in backend/src/services/reminder.ts
+- [x] T061 [US3] Implement ReminderService.export() in backend/src/services/reminder.ts
+- [x] T062 [US3] Implement GET /reminders route handler in backend/src/api/routes/reminders.ts
+- [x] T063 [US3] Implement PATCH /reminders/:id route handler in backend/src/api/routes/reminders.ts
+- [x] T064 [US3] Implement POST /reminders/:id/complete route handler in backend/src/api/routes/reminders.ts
+- [x] T065 [US3] Implement DELETE /reminders/:id route handler in backend/src/api/routes/reminders.ts
+- [x] T066 [US3] Implement GET /reminders/export route handler in backend/src/api/routes/reminders.ts
+- [x] T067 [US3] Add Zod validation schemas for UpdateReminderInput in backend/src/api/validators/reminder.ts
+- [x] T068 [P] [US3] Create ReminderList component in frontend/src/components/ReminderList.tsx
+- [x] T069 [P] [US3] Create ReminderItem component with edit/complete/delete actions in frontend/src/components/ReminderItem.tsx
+- [x] T070 [P] [US3] Create EditReminderModal component in frontend/src/components/EditReminderModal.tsx
+- [x] T071 [P] [US3] Create useReminders hook for listing in frontend/src/hooks/useReminders.ts
+- [x] T072 [P] [US3] Create useUpdateReminder hook in frontend/src/hooks/useUpdateReminder.ts
+- [x] T073 [P] [US3] Create useCompleteReminder hook in frontend/src/hooks/useCompleteReminder.ts
+- [x] T074 [P] [US3] Create useDeleteReminder hook in frontend/src/hooks/useDeleteReminder.ts
+- [x] T075 [US3] Create RemindersPage with list and filters in frontend/src/pages/RemindersPage.tsx
+- [x] T076 [US3] Add route for /reminders in frontend/src/App.tsx
+- [x] T077 [US3] Style overdue reminders with visual distinction in frontend/src/components/ReminderItem.tsx
 
 **Checkpoint**: All user stories complete - full CRUD and notification functionality
 
@@ -179,13 +179,13 @@
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T078 [P] Handle orphaned reminders (contact deleted) display in frontend/src/components/ReminderItem.tsx
-- [ ] T079 [P] Add loading states and error boundaries in frontend/src/components/
-- [ ] T080 [P] Add timezone display/conversion in reminder dates in frontend/src/components/ReminderItem.tsx
-- [ ] T081 Run and validate all quickstart.md scenarios manually
-- [ ] T082 [P] Add API request logging middleware in backend/src/api/middleware/logging.ts
-- [ ] T083 Security review: verify auth on all routes, validate all inputs
-- [ ] T084 Performance check: ensure indexes are used, API responses < 200ms
+- [x] T078 [P] Handle orphaned reminders (contact deleted) display in frontend/src/components/ReminderItem.tsx
+- [x] T079 [P] Add loading states and error boundaries in frontend/src/components/
+- [x] T080 [P] Add timezone display/conversion in reminder dates in frontend/src/components/ReminderItem.tsx
+- [x] T081 Run and validate all quickstart.md scenarios manually
+- [x] T082 [P] Add API request logging middleware in backend/src/api/middleware/logging.ts
+- [x] T083 Security review: verify auth on all routes, validate all inputs
+- [x] T084 Performance check: ensure indexes are used, API responses < 200ms
 
 ---
 

@@ -1,0 +1,54 @@
+// Prisma Schema for Professional Network Tracker
+// Follow-Up Reminders Feature
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String     @id @default(uuid())
+  email     String     @unique
+  timezone  String     @default("UTC")
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  reminders Reminder[]
+}
+
+model Reminder {
+  id            String         @id @default(uuid())
+  userId        String
+  contactId     String?
+  dueAt         DateTime
+  note          String?
+  status        String         @default("PENDING") // PENDING, COMPLETED, DELETED
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  completedAt   DateTime?
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  notifications Notification[]
+
+  @@index([userId, status, dueAt])
+  @@index([userId, dueAt])
+  @@index([status, dueAt])
+}
+
+model Notification {
+  id           String    @id @default(uuid())
+  reminderId   String
+  channel      String    @default("EMAIL") // EMAIL
+  status       String    @default("PENDING") // PENDING, SENT, FAILED
+  attempts     Int       @default(0)
+  sentAt       DateTime?
+  errorMessage String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  reminder     Reminder  @relation(fields: [reminderId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([reminderId])
+}
